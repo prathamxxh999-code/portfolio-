@@ -1,0 +1,87 @@
+.banking-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  align-items: center;
+  gap: clamp(28px, 5vw, 72px);
+  padding-top: clamp(108px, 11vw, 156px);
+  padding-bottom: clamp(45px, 7vw, 94px);
+}
+.banking-feature h1, .banking-case h1 {
+  margin: 0 0 20px;
+  color: var(--ink);
+  font: 700 clamp(43px, 6.7vw, 84px)/0.99 var(--d);
+  letter-spacing: -0.057em;
+}
+.banking-kicker {
+  margin: 0 0 16px;
+  color: var(--ac);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.075em;
+}
+.banking-intro {
+  max-width: 43ch;
+  margin: 0;
+  color: var(--mute);
+  font-size: clamp(16px, 1.65vw, 20px);
+}
+.banking-project { margin-top: clamp(28px, 4vw, 52px); }
+.banking-project .banking-kicker { margin-bottom: 8px; }
+.banking-project h2 { max-width: 25ch; font-size: clamp(24px, 2.8vw, 37px); line-height: 1.12; }
+.banking-cta {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 18px;
+  border: 1px solid var(--ac);
+  border-radius: 999px;
+  background: var(--ac);
+  color: #101508;
+  font-weight: 700;
+  text-decoration: none;
+}
+.banking-cta:hover { background: var(--ink); border-color: var(--ink); }
+.banking-feature__image, .banking-case figure {
+  display: block;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.17);
+  border-radius: 20px;
+  background: #11151c;
+}
+.banking-feature__image { color: var(--mute); text-decoration: none; }
+.banking-feature__image:hover { border-color: var(--ac); }
+.banking-feature__image img, .banking-case figure img { display: block; width: 100%; height: auto; }
+.banking-feature__image span, .banking-case figcaption { display: block; padding: 10px 16px; font-size: 14px; }
+.banking-case { padding-top: clamp(36px, 6vw, 80px); padding-bottom: 70px; }
+.banking-back { display: inline-flex; margin-bottom: 40px; color: var(--ink); text-underline-offset: 4px; }
+.banking-case h1 { max-width: 17ch; }
+.banking-case .banking-intro { max-width: 60ch; }
+.banking-details {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  margin: 34px 0;
+  padding: 18px 0;
+  border-block: 1px solid rgba(255,255,255,.17);
+}
+.banking-details dt { color: var(--mute); font-size: 14px; }
+.banking-details dd { margin: 2px 0 0; }
+.banking-case section { padding: 0; margin-top: clamp(38px, 7vw, 78px); }
+.banking-case section h2 { font-size: clamp(26px, 4.3vw, 42px); }
+.banking-case section p { max-width: 71ch; color: var(--mute); }
+.banking-case figure { color: var(--mute); }
+.banking-case__screens { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; margin-top: 24px; }
+.banking-case footer { margin-top: 50px; padding-left: 0; }
+.banking-case footer a { color: var(--ink); text-underline-offset: 4px; }
+#home > .stm .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media(max-width: 700px) {
+  .banking-feature, .banking-case__screens { grid-template-columns: minmax(0, 1fr); }
+  .banking-details { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media(max-width: 380px) {
+  .banking-feature h1, .banking-case h1 { font-size: 40px; }
+  .banking-details { grid-template-columns: minmax(0, 1fr); }
+}

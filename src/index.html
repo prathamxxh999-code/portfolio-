@@ -11,9 +11,11 @@ html[data-intro-pending] .greeting-splash[open]{visibility:visible}
 <script id="intro-boot">
 (()=>{
   const root=document.documentElement;
-  if(new URLSearchParams(location.search).get('pc-screen')==='1'){
+  const query=new URLSearchParams(location.search);
+  if(query.get('pc-screen')==='1'){
     root.classList.add('pc-embedded');return;
   }
+  if(query.get('preview')!=='pc')return;
   if(typeof HTMLDialogElement==='undefined'||typeof HTMLDialogElement.prototype.showModal!=='function')return;
   root.dataset.introPending='';
   const finish=()=>{clearTimeout(fallback);delete root.dataset.introPending;};
@@ -30,7 +32,7 @@ html[data-intro-pending] .greeting-splash[open]{visibility:visible}
 <link rel="stylesheet" href="./retro-intro.css">
 <link rel="stylesheet" href="./pc-desktop.css">
 <link rel="stylesheet" href="./design-game.css">
-<link rel="preload" as="image" href="./intro/room-poster.webp" fetchpriority="high">
+<link rel="stylesheet" href="./banking.css">
 <link rel="stylesheet" href="./cinema.css">
 <link rel="stylesheet" href="./project-showcases.css">
 <link rel="stylesheet" href="./reference-showcase.css">
@@ -53,52 +55,22 @@ html[data-intro-pending] .greeting-splash[open]{visibility:visible}
 <nav class="gl nav"><button class="logo" data-s="top">Prathamesh <span class="logo-accent">Phadatare.</span></button><button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="nav-links">☰</button><ul id="nav-links"><li><button data-s="work">Work</button></li><li><button data-s="about">About</button></li><li><button data-s="experience">Experience</button></li><li><button data-s="contact">Contact</button></li></ul><button class="btn s" data-r>Résumé ↓</button></nav>
 <main id="main">
 <div id="home">
-<header class="hero" id="top" tabindex="-1">
-  <span class="hero-anchor" id="intro" aria-hidden="true"></span>
-  <div class="hero-light" aria-hidden="true">
-    <div class="hero-beam"></div>
-    <div class="hero-tube"></div>
-  </div>
-  <canvas class="hero-wave" aria-hidden="true"></canvas>
-  <div class="hero-object hero-object--left" aria-hidden="true">
-    <canvas class="hero-asterisk"></canvas>
-    <div class="hero-object-frame"><i></i><i></i><i></i><i></i></div>
-    <div class="hero-object-cursor hero-object-cursor--lead"><b class="hero-cursor-pulse"></b><span>Shape</span></div>
-    <div class="hero-object-cursor hero-object-cursor--second"><b class="hero-cursor-pulse"></b><span>Depth</span></div>
-    <div class="hero-object-cursor hero-object-cursor--note"><span></span></div>
-    <div class="hero-object-cursor hero-object-cursor--guide"><span></span></div>
-  </div>
-  <div class="hero-object hero-object--right" aria-hidden="true">
-    <canvas class="hero-asterisk"></canvas>
-    <div class="hero-object-frame"><i></i><i></i><i></i><i></i></div>
-    <div class="hero-object-cursor hero-object-cursor--lead"><b class="hero-cursor-pulse"></b><span>Shape</span></div>
-    <div class="hero-object-cursor hero-object-cursor--second"><b class="hero-cursor-pulse"></b><span>Depth</span></div>
-    <div class="hero-object-cursor hero-object-cursor--note"><span></span></div>
-    <div class="hero-object-cursor hero-object-cursor--guide"><span></span></div>
-  </div>
-  <div class="hc">
-    <p class="eye role-tag"><span class="role-tag-label">Product <span class="role-tag-accent">Designer</span></span><canvas class="role-tag-canvas" aria-hidden="true"></canvas></p>
-    <h1><span>Prathamesh</span> <span>Phadatare</span></h1>
-  </div>
-  <div class="hero-scene">
-    <div class="ph">
-      <img class="portrait-base" src="./hero-original-clean.webp" alt="Portrait of Prathamesh Phadatare" width="720" height="864" fetchpriority="high">
-      <img class="portrait-key" src="./hero-original-clean.webp" alt="" aria-hidden="true" width="720" height="864">
+<header class="banking-feature wrap" id="top" aria-labelledby="portfolio-title">
+  <div class="banking-feature__copy">
+    <p class="banking-kicker">Lead Product Designer · Fintech and enterprise SaaS</p>
+    <h1 id="portfolio-title">Prathamesh Phadatare</h1>
+    <p class="banking-intro">I design banking and lending products that make complex workflows easier to navigate.</p>
+    <div class="banking-project">
+      <p class="banking-kicker">Featured case study · IDSSPL</p>
+      <h2>Core banking, from branch workflows to the public product site.</h2>
+      <a class="banking-cta" href="./banking/">Read the banking case study <span aria-hidden="true">↗</span></a>
     </div>
   </div>
-  <div class="hero-details">
-    <p class="av"><i aria-hidden="true"></i>Open to new opportunities</p>
-    <div class="btns"><button class="btn" data-r>Download résumé</button></div>
-  </div>
+  <a class="banking-feature__image" href="./banking/" aria-label="Read the IDSSPL banking case study">
+    <img src="./showcases/case-media/idsspl-hero.webp" alt="IDSSPL’s public banking technology website" width="1265" height="720" fetchpriority="high">
+    <span>Live IDSSPL website</span>
+  </a>
 </header>
-<section class="design-film" id="design-statement" aria-label="Design statement">
-  <div class="film-screen">
-    <div class="film-light" aria-hidden="true"></div>
-    <div class="wrap film-copy">
-      <p>I design for the moment uncertainty turns into a <em>clear next step.</em></p>
-    </div>
-  </div>
-</section>
 <section class="work-gallery" id="work" aria-labelledby="work-title">
   <div class="work-deck">
     <div class="wrap work-header">
@@ -128,18 +100,62 @@ html[data-intro-pending] .greeting-splash[open]{visibility:visible}
     </div>
   </div>
 </section>
+<header class="hero" id="studio-hero" tabindex="-1">
+  <span class="hero-anchor" id="intro" aria-hidden="true"></span>
+  <div class="hero-light" aria-hidden="true">
+    <div class="hero-beam"></div>
+    <div class="hero-tube"></div>
+  </div>
+  <canvas class="hero-wave" aria-hidden="true"></canvas>
+  <div class="hero-object hero-object--left" aria-hidden="true">
+    <canvas class="hero-asterisk"></canvas>
+    <div class="hero-object-frame"><i></i><i></i><i></i><i></i></div>
+    <div class="hero-object-cursor hero-object-cursor--lead"><b class="hero-cursor-pulse"></b><span>Shape</span></div>
+    <div class="hero-object-cursor hero-object-cursor--second"><b class="hero-cursor-pulse"></b><span>Depth</span></div>
+    <div class="hero-object-cursor hero-object-cursor--note"><span></span></div>
+    <div class="hero-object-cursor hero-object-cursor--guide"><span></span></div>
+  </div>
+  <div class="hero-object hero-object--right" aria-hidden="true">
+    <canvas class="hero-asterisk"></canvas>
+    <div class="hero-object-frame"><i></i><i></i><i></i><i></i></div>
+    <div class="hero-object-cursor hero-object-cursor--lead"><b class="hero-cursor-pulse"></b><span>Shape</span></div>
+    <div class="hero-object-cursor hero-object-cursor--second"><b class="hero-cursor-pulse"></b><span>Depth</span></div>
+    <div class="hero-object-cursor hero-object-cursor--note"><span></span></div>
+    <div class="hero-object-cursor hero-object-cursor--guide"><span></span></div>
+  </div>
+  <div class="hc">
+    <p class="eye role-tag"><span class="role-tag-label">Product <span class="role-tag-accent">Designer</span></span><canvas class="role-tag-canvas" aria-hidden="true"></canvas></p>
+    <h2><span>Prathamesh</span> <span>Phadatare</span></h2>
+  </div>
+  <div class="hero-scene">
+    <div class="ph">
+      <img class="portrait-base" src="./hero-original-clean.webp" alt="Portrait of Prathamesh Phadatare" width="720" height="864" loading="lazy">
+      <img class="portrait-key" src="./hero-original-clean.webp" alt="" aria-hidden="true" width="720" height="864">
+    </div>
+  </div>
+  <div class="hero-details">
+    <p class="av"><i aria-hidden="true"></i>Open to new opportunities</p>
+    <div class="btns"><button class="btn" data-r>Download résumé</button><a class="btn" href="?preview=pc">Explore the animated desktop</a></div>
+  </div>
+</header>
+<section class="design-film" id="design-statement" aria-label="Design statement">
+  <div class="film-screen">
+    <div class="film-light" aria-hidden="true"></div>
+    <div class="wrap film-copy">
+      <p>I design for the moment uncertainty turns into a <em>clear next step.</em></p>
+    </div>
+  </div>
+</section>
 <section class="stm"><div class="wrap">
   <div class="stats" role="group" aria-label="Experience and selected project outcomes">
-    <div class="gl rv"><b data-n="3" data-p="+">3+</b><span>Years in UI/UX and product design</span></div>
+    <div class="gl rv"><b data-n="3">3</b><span>Years in UI/UX and product design</span></div>
     <div class="gl rv"><b data-n="15">15</b><span>Projects showcased</span></div>
-    <div class="gl rv"><b data-n="40" data-p="%">40%</b><span>Lift in user engagement on enterprise workflows</span></div>
-    <div class="gl rv"><b data-n="25" data-p="%">25%</b><span>Reduction in task completion time on redesigned workflows</span></div>
   </div>
 </div></section>
 <section id="about"><div class="wrap"><div class="about">
   <div class="gl rv">
     <h2>About</h2>
-    <p>I'm a product designer with 3+ years of experience across web and mobile. I pay attention to where people get stuck and use what I learn to make everyday tasks easier.</p>
+    <p>I'm a product designer with 3 years of design experience across web and mobile. My work spans core banking, digital banking, lending and enterprise operations.</p>
     <p>I work with product and engineering teams from research and early sketches through prototyping, usability testing and handoff.</p>
   </div>
   <div class="gl rv"><h3 style="font:700 22px var(--d);margin:0 0 16px">Toolkit</h3><div class="tags"><span>Figma</span><span>Wireframing</span><span>Prototyping</span><span>User flows</span><span>Design systems</span><span>Usability testing</span><span>Dev handoff</span><span>Fintech SaaS</span><span>Enterprise SaaS</span></div></div>
@@ -154,7 +170,7 @@ html[data-intro-pending] .greeting-splash[open]{visibility:visible}
     <div class="tl">
       <article class="gl rv">
         <div class="jh"><h3>Lead Product Designer</h3><span>May 2026 – Present</span></div>
-        <p class="co">IDSSPL · Fintech · Goregaon</p>
+        <p class="co">IDSSPL · Full-time · Fintech · Goregaon</p>
         <ul>
           <li>Lead a <strong>4-person design team</strong> across <strong>8 fintech products</strong>, setting priorities, reviewing designs and coordinating delivery with engineering.</li>
           <li>Turn business requirements into user flows, wireframes and high-fidelity Figma prototypes, and prepare specifications for developer handoff.</li>
@@ -165,12 +181,11 @@ html[data-intro-pending] .greeting-splash[open]{visibility:visible}
       </article>
       <article class="gl rv">
         <div class="jh"><h3>Product Designer</h3><span>July 2024 – February 2026</span></div>
-        <p class="co">FMX Proptech Pvt Ltd · Enterprise SaaS</p>
+        <p class="co">FMX Proptech Pvt Ltd · Full-time · Enterprise SaaS</p>
         <ul>
-          <li>Led product design for enterprise operations platforms, improving user engagement by <strong>40%</strong>. Modules included gate passes, work permits, incidents, budgets, valet and asset management.</li>
-          <li>Turned operational requirements into user journeys and dashboards, reducing task completion time by <strong>25%</strong>.</li>
-          <li>Simplified admin dashboards and reporting, reducing average task completion time by an estimated <strong>20%</strong>.</li>
-          <li>Worked with product managers and developers from requirements to handoff, reducing iteration cycles by <strong>35%</strong>.</li>
+          <li>Designed enterprise workflows for gate passes, work permits, incidents, valet and asset management.</li>
+          <li>Turned operational requirements into user journeys, role-based dashboards and reporting screens.</li>
+          <li>Worked with product managers and developers from requirements and prototypes through implementation handoff.</li>
         </ul>
       </article>
       <article class="gl rv">
@@ -261,8 +276,8 @@ html[data-intro-pending] .greeting-splash[open]{visibility:visible}
         </section>
         <section class="pc-resume-window pc-window" aria-label="Résumé window" hidden>
           <div class="pc-window-bar"><span>Résumé — Prathamesh Phadatare</span><button class="pc-window-close pc-resume-close" type="button" aria-label="Close résumé and return to desktop">×</button></div>
-          <div class="pc-resume-toolbar"><span>2 pages</span><div class="pc-resume-tools"><button type="button" data-resume-zoom="-25" aria-label="Zoom résumé out" disabled>−</button><span class="pc-resume-zoom" aria-live="polite">100%</span><button type="button" data-resume-zoom="25" aria-label="Zoom résumé in">+</button></div><a class="pc-resume-download" href="./Prathamesh_Phadatare_Resume.pdf" download="Prathamesh_Phadatare_Resume.pdf">Download PDF ↓</a></div>
-          <div class="pc-resume-pages" tabindex="0" role="document" aria-label="Résumé preview. Two pages; scroll to read."><div class="pc-resume-paper"><img src="./intro/resume-page-1.webp" alt="Résumé page 1: Prathamesh Phadatare, contact information, profile, professional experience and education." width="1240" height="1755" loading="lazy"><img src="./intro/resume-page-2.webp" alt="Résumé page 2: product strategy, fintech and SaaS, UX, platform design, design systems and software skills. Download the PDF for accessible text and links." width="1240" height="1755" loading="lazy"></div></div>
+          <div class="pc-resume-toolbar"><span>1 page</span><div class="pc-resume-tools"><button type="button" data-resume-zoom="-25" aria-label="Zoom résumé out" disabled>−</button><span class="pc-resume-zoom" aria-live="polite">100%</span><button type="button" data-resume-zoom="25" aria-label="Zoom résumé in">+</button></div><a class="pc-resume-download" href="./Prathamesh_Phadatare_Resume.pdf" download="Prathamesh_Phadatare_Resume.pdf">Download PDF ↓</a></div>
+          <div class="pc-resume-pages" tabindex="0" role="document" aria-label="Résumé preview. Download the PDF for accessible text and links."><div class="pc-resume-paper"><img src="./intro/resume-page-1.webp" alt="Résumé page 1: Prathamesh Phadatare, contact information, profile, professional experience and education." width="1240" height="1755" loading="lazy"></div></div>
         </section>
         <section class="pc-game-window pc-window" aria-label="Design Game window" hidden>
           <div class="pc-window-bar"><span>Design City — A Designer’s Game</span><button class="pc-window-close pc-game-close" type="button" aria-label="Close design game and return to desktop">×</button></div>

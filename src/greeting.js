@@ -368,7 +368,7 @@ import { createRetroIntro } from './retro-intro.js';
   if ('ResizeObserver' in window) { const observer = new ResizeObserver(resize); if (!retro) observer.observe(stage); observer.observe(splash); }
   else window.addEventListener('resize', resize);
 
-  if (supportsSplash && (atHome() || retro?.persistent)) {
+  if (supportsSplash && new URLSearchParams(location.search).get('preview') === 'pc') {
     window.scrollTo({ top: 0, behavior: 'instant' });
     openSplash();
   } else finishBoot();
