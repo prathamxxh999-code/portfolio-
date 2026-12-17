@@ -32,7 +32,6 @@ html[data-intro-pending] .greeting-splash[open]{visibility:visible}
 <link rel="stylesheet" href="./retro-intro.css">
 <link rel="stylesheet" href="./pc-desktop.css">
 <link rel="stylesheet" href="./design-game.css">
-<link rel="stylesheet" href="./banking.css">
 <link rel="stylesheet" href="./cinema.css">
 <link rel="stylesheet" href="./project-showcases.css">
 <link rel="stylesheet" href="./reference-showcase.css">
@@ -55,21 +54,43 @@ html[data-intro-pending] .greeting-splash[open]{visibility:visible}
 <nav class="gl nav"><button class="logo" data-s="top">Prathamesh <span class="logo-accent">Phadatare.</span></button><button class="nav-toggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="nav-links">☰</button><ul id="nav-links"><li><button data-s="work">Work</button></li><li><button data-s="about">About</button></li><li><button data-s="experience">Experience</button></li><li><button data-s="contact">Contact</button></li></ul><button class="btn s" data-r>Résumé ↓</button></nav>
 <main id="main">
 <div id="home">
-<header class="banking-feature wrap" id="top" aria-labelledby="portfolio-title">
-  <div class="banking-feature__copy">
-    <p class="banking-kicker">Lead Product Designer · Fintech and enterprise SaaS</p>
-    <h1 id="portfolio-title">Prathamesh Phadatare</h1>
-    <p class="banking-intro">I design banking and lending products that make complex workflows easier to navigate.</p>
-    <div class="banking-project">
-      <p class="banking-kicker">Featured case study · IDSSPL</p>
-      <h2>Core banking, from branch workflows to the public product site.</h2>
-      <a class="banking-cta" href="./banking/">Read the banking case study <span aria-hidden="true">↗</span></a>
+<header class="hero" id="top" tabindex="-1">
+  <span class="hero-anchor" id="intro" aria-hidden="true"></span>
+  <div class="hero-light" aria-hidden="true">
+    <div class="hero-beam"></div>
+    <div class="hero-tube"></div>
+  </div>
+  <canvas class="hero-wave" aria-hidden="true"></canvas>
+  <div class="hero-object hero-object--left" aria-hidden="true">
+    <canvas class="hero-asterisk"></canvas>
+    <div class="hero-object-frame"><i></i><i></i><i></i><i></i></div>
+    <div class="hero-object-cursor hero-object-cursor--lead"><b class="hero-cursor-pulse"></b><span>Shape</span></div>
+    <div class="hero-object-cursor hero-object-cursor--second"><b class="hero-cursor-pulse"></b><span>Depth</span></div>
+    <div class="hero-object-cursor hero-object-cursor--note"><span></span></div>
+    <div class="hero-object-cursor hero-object-cursor--guide"><span></span></div>
+  </div>
+  <div class="hero-object hero-object--right" aria-hidden="true">
+    <canvas class="hero-asterisk"></canvas>
+    <div class="hero-object-frame"><i></i><i></i><i></i><i></i></div>
+    <div class="hero-object-cursor hero-object-cursor--lead"><b class="hero-cursor-pulse"></b><span>Shape</span></div>
+    <div class="hero-object-cursor hero-object-cursor--second"><b class="hero-cursor-pulse"></b><span>Depth</span></div>
+    <div class="hero-object-cursor hero-object-cursor--note"><span></span></div>
+    <div class="hero-object-cursor hero-object-cursor--guide"><span></span></div>
+  </div>
+  <div class="hc">
+    <p class="eye role-tag"><span class="role-tag-label">Product <span class="role-tag-accent">Designer</span></span><canvas class="role-tag-canvas" aria-hidden="true"></canvas></p>
+    <h1><span>Prathamesh</span> <span>Phadatare</span></h1>
+  </div>
+  <div class="hero-scene">
+    <div class="ph">
+      <img class="portrait-base" src="./hero-original-clean.webp" alt="Portrait of Prathamesh Phadatare" width="720" height="864" loading="lazy">
+      <img class="portrait-key" src="./hero-original-clean.webp" alt="" aria-hidden="true" width="720" height="864">
     </div>
   </div>
-  <a class="banking-feature__image" href="./banking/" aria-label="Read the IDSSPL banking case study">
-    <img src="./showcases/case-media/idsspl-hero.webp" alt="IDSSPL’s public banking technology website" width="1265" height="720" fetchpriority="high">
-    <span>Live IDSSPL website</span>
-  </a>
+  <div class="hero-details">
+    <p class="av"><i aria-hidden="true"></i>Open to new opportunities</p>
+    <div class="btns"><button class="btn" data-r>Download résumé</button><a class="btn" href="?preview=pc">Explore the animated desktop</a></div>
+  </div>
 </header>
 <section class="work-gallery" id="work" aria-labelledby="work-title">
   <div class="work-deck">
@@ -100,44 +121,6 @@ html[data-intro-pending] .greeting-splash[open]{visibility:visible}
     </div>
   </div>
 </section>
-<header class="hero" id="studio-hero" tabindex="-1">
-  <span class="hero-anchor" id="intro" aria-hidden="true"></span>
-  <div class="hero-light" aria-hidden="true">
-    <div class="hero-beam"></div>
-    <div class="hero-tube"></div>
-  </div>
-  <canvas class="hero-wave" aria-hidden="true"></canvas>
-  <div class="hero-object hero-object--left" aria-hidden="true">
-    <canvas class="hero-asterisk"></canvas>
-    <div class="hero-object-frame"><i></i><i></i><i></i><i></i></div>
-    <div class="hero-object-cursor hero-object-cursor--lead"><b class="hero-cursor-pulse"></b><span>Shape</span></div>
-    <div class="hero-object-cursor hero-object-cursor--second"><b class="hero-cursor-pulse"></b><span>Depth</span></div>
-    <div class="hero-object-cursor hero-object-cursor--note"><span></span></div>
-    <div class="hero-object-cursor hero-object-cursor--guide"><span></span></div>
-  </div>
-  <div class="hero-object hero-object--right" aria-hidden="true">
-    <canvas class="hero-asterisk"></canvas>
-    <div class="hero-object-frame"><i></i><i></i><i></i><i></i></div>
-    <div class="hero-object-cursor hero-object-cursor--lead"><b class="hero-cursor-pulse"></b><span>Shape</span></div>
-    <div class="hero-object-cursor hero-object-cursor--second"><b class="hero-cursor-pulse"></b><span>Depth</span></div>
-    <div class="hero-object-cursor hero-object-cursor--note"><span></span></div>
-    <div class="hero-object-cursor hero-object-cursor--guide"><span></span></div>
-  </div>
-  <div class="hc">
-    <p class="eye role-tag"><span class="role-tag-label">Product <span class="role-tag-accent">Designer</span></span><canvas class="role-tag-canvas" aria-hidden="true"></canvas></p>
-    <h2><span>Prathamesh</span> <span>Phadatare</span></h2>
-  </div>
-  <div class="hero-scene">
-    <div class="ph">
-      <img class="portrait-base" src="./hero-original-clean.webp" alt="Portrait of Prathamesh Phadatare" width="720" height="864" loading="lazy">
-      <img class="portrait-key" src="./hero-original-clean.webp" alt="" aria-hidden="true" width="720" height="864">
-    </div>
-  </div>
-  <div class="hero-details">
-    <p class="av"><i aria-hidden="true"></i>Open to new opportunities</p>
-    <div class="btns"><button class="btn" data-r>Download résumé</button><a class="btn" href="?preview=pc">Explore the animated desktop</a></div>
-  </div>
-</header>
 <section class="design-film" id="design-statement" aria-label="Design statement">
   <div class="film-screen">
     <div class="film-light" aria-hidden="true"></div>

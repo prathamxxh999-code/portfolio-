@@ -328,7 +328,7 @@ main section[id], main h2 { scroll-margin-top: 86px; }
   display: block;
   pointer-events: none;
 }
-.hero h2 {
+.hero h1 {
   max-width: none;
   font-size: var(--hero-type-size);
   line-height: .82;
@@ -336,8 +336,8 @@ main section[id], main h2 { scroll-margin-top: 86px; }
   margin: 0;
   animation: none;
 }
-.hero h2 span { display: block; }
-.hero h2 span + span {
+.hero h1 span { display: block; }
+.hero h1 span + span {
   color: #dfe7dc;
   background: linear-gradient(#eef1e7, #aabbb1 72%, #82928a);
   background-clip: text;
